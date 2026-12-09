@@ -149,9 +149,10 @@
                 advice = 'Some suspicious indicators were found. Independently verify the sender via an official website or phone number.';
             }
 
-            let tagsHtml = matched.length > 0
-                ? matched.map(m => `<span class="pill">${m.word} (${m.reason})</span>`).join(' ')
+                        let tagsHtml = matched.length > 0
+                ? matched.map(function(m) { return '<span class="pill">' + m.word + ' (' + m.reason + ')</span>'; }).join(' ')
                 : '<span style="color:#94a3b8;">None detected</span>';
+
 
             resBox.style.borderColor = color;
             resBox.innerHTML =
