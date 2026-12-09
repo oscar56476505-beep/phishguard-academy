@@ -154,10 +154,19 @@
                 : '<span style="color:#94a3b8;">None detected</span>';
 
             resBox.style.borderColor = color;
-            resBox.innerHTML = `
-                <div class="result-header">
-                    <div class="risk-title" style="color:${color};">${status}</div>
-                    <div class="risk-score" style="color:${color};">${score}% Risk</div>
-                </div>
-            Flagged Indicators: ${tagsHtml}
-            Security Recommendation: ${advice}`;}
+            resBox.innerHTML =
+                '<div class="result-header">' +
+                    '<div class="risk-title" style="color:' + color + ';">' + status + '</div>' +
+                    '<div class="risk-score" style="color:' + color + ';">' + score + '% Risk</div>' +
+                '</div>' +
+                '<div class="meter-bg">' +
+                    '<div class="meter-fill" style="width:' + score + '%; background-color:' + color + ';"></div>' +
+                '</div>' +
+                '<div class="detail-list">' +
+                    '<p style="margin-bottom:8px;"><strong>Flagged Indicators:</strong> ' + tagsHtml + '</p>' +
+                    '<p><strong>Security Recommendation:</strong> ' + advice + '</p>' +
+                '</div>';
+        }
+    </script>
+</body>
+</html>
