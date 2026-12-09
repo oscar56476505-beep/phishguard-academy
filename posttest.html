@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Step 5: Post-Test | PhishGuard Academy</title>
+    <title>Step 1: Pre-Test | PhishGuard Academy</title>
     <script src="https://tailwindcss.com"></script>
     <script src="questions.js"></script>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -19,11 +19,11 @@
             </a>
             <div class="flex flex-wrap gap-1.5 text-xs font-bold">
                 <a href="index.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">Home</a>
-                <a href="pretest.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">1. Pre-Test</a>
+                <a href="pretest.html" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950">1. Pre-Test</a>
                 <a href="guide.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">2. Guide</a>
                 <a href="lab.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">3. Email Lab</a>
                 <a href="detector.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">4. AI Detector</a>
-                <a href="posttest.html" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950">5. Post-Test</a>
+                <a href="posttest.html" class="px-3.5 py-2 rounded-xl text-slate-300 hover:bg-slate-800">5. Post-Test</a>
             </div>
         </div>
     </nav>
@@ -32,13 +32,13 @@
         <div class="bg-slate-900 border border-slate-800 p-8 md:p-10 rounded-3xl shadow-2xl w-full">
             <div class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-slate-800 mb-8">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Module 05 • 55-Question Pool</span>
-                    <h1 class="text-2xl font-extrabold text-white mt-1">Knowledge Post-Test</h1>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-400">Module 01 • 55-Question Pool</span>
+                    <h1 class="text-2xl font-extrabold text-white mt-1">Knowledge Pre-Test</h1>
                 </div>
                 <div class="text-right">
                     <span id="q-counter" class="text-xs font-extrabold text-slate-300 uppercase tracking-wider">Question 1 of 10</span>
                     <div class="w-36 h-2.5 bg-slate-800 rounded-full overflow-hidden mt-2 border border-slate-700">
-                        <div id="q-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-300" style="width: 10%"></div>
+                        <div id="q-bar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300" style="width: 10%"></div>
                     </div>
                 </div>
             </div>
@@ -47,7 +47,7 @@
 
             <div class="mt-10 pt-6 border-t border-slate-800 flex justify-between items-center">
                 <button id="prev-btn" onclick="prevQ()" class="px-5 py-3 rounded-xl border border-slate-700 text-slate-300 font-bold text-sm hover:bg-slate-800 transition">← Previous</button>
-                <button id="next-btn" onclick="nextQ()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">Next Question →</button>
+                <button id="next-btn" onclick="nextQ()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 transition">Next Question →</button>
             </div>
         </div>
     </main>
@@ -60,7 +60,7 @@
         }
 
         if (typeof fullQuestionBank === 'undefined') {
-            document.getElementById('question-box').innerHTML = '<div class="p-4 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-sm">Error: <strong>questions.js</strong> not found! Please make sure questions.js is uploaded in the same folder/branch.</div>';
+            document.getElementById('question-box').innerHTML = '<div class="p-4 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-sm">Error: <strong>questions.js</strong> not found! Please make sure questions.js is in the same folder.</div>';
         } else {
             function getRandomQuestions(pool, count) {
                 const shuffled = [...pool].sort(() => 0.5 - Math.random());
@@ -77,17 +77,19 @@
                 document.getElementById('q-counter').innerText = 'Question ' + (idx + 1) + ' of ' + questions.length;
                 document.getElementById('q-bar').style.width = (((idx + 1) / questions.length) * 100) + '%';
                 document.getElementById('prev-btn').style.visibility = idx === 0 ? 'hidden' : 'visible';
-                document.getElementById('next-btn').innerText = idx === questions.length - 1 ? 'Submit & Unlock Certificate →' : 'Next Question →';
+                document.getElementById('next-btn').innerText = idx === questions.length - 1 ? 'Finish Pre-Test & Continue →' : 'Next Question →';
 
-                let html = '<h2 class="text-xl md:text-2xl font-bold text-white mb-6 leading-snug"><span class="text-emerald-400 mr-2">Q' + (idx + 1) + '.</span>' + item.q + '</h2><div class="space-y-3.5">';
+                let html = '<h2 class="text-xl md:text-2xl font-bold text-white mb-6 leading-snug"><span class="text-cyan-400 mr-2">Q' + (idx + 1) + '.</span>' + item.q + '</h2><div class="space-y-3.5">';
                 for (let i = 0; i < item.options.length; i++) {
                     const isSelected = answers[idx] === i;
-                    const cardStyle = isSelected ? 'border-emerald-400 bg-emerald-500/10 shadow-lg shadow-emerald-500/10' : 'border-slate-800 bg-slate-950/60 hover:border-slate-600';
-                    const badgeStyle = isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-400';
+                    const cardStyle = isSelected ? 'border-cyan-400 bg-cyan-500/15 shadow-lg shadow-cyan-500/10' : 'border-slate-800 bg-slate-950/60 hover:border-slate-600';
+                    const badgeStyle = isSelected ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-400';
 
-                    html += '<div onclick="pick(' + i + ')" class="flex items-center gap-4 p-4 rounded-2xl border-2 ' + cardStyle + ' cursor-pointer transition">';
+                    html += '<label onclick="pick(' + i + ')" class="flex items-center gap-4 p-4 rounded-2xl border-2 ' + cardStyle + ' cursor-pointer transition">';
                     html += '<span class="w-8 h-8 rounded-lg ' + badgeStyle + ' font-extrabold text-xs flex items-center justify-center shrink-0 transition">' + letters[i] + '</span>';
-                    html += '<span class="text-sm md:text-base font-medium text-slate-200">' + item.options[i] + '</span></div>';
+                    html += '<span class="text-sm md:text-base font-medium text-slate-200 flex-grow">' + item.options[i] + '</span>';
+                    html += '<input type="radio" name="quiz-opt" ' + (isSelected ? 'checked' : '') + ' class="w-4 h-4 accent-cyan-400">';
+                    html += '</label>';
                 }
                 html += '</div>';
                 document.getElementById('question-box').innerHTML = html;
@@ -102,8 +104,8 @@
                 } else {
                     let correct = 0;
                     for (let i = 0; i < questions.length; i++) { if (answers[i] === questions[i].ans) correct++; }
-                    localStorage.setItem('pg_post_score', Math.round((correct / questions.length) * 100));
-                    window.location.href = 'certificate.html';
+                    localStorage.setItem('pg_pre_score', Math.round((correct / questions.length) * 100));
+                    window.location.href = 'guide.html';
                 }
             };
             renderQ();
